@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LLM Engine — Local LLM Inference</title>
-  <meta name="description" content="A C++20 local LLM inference engine. Run Llama 3.2 and Mistral on your CPU with no cloud, no API keys, and no GPU.">
+  <title>TokenForge — C++20 LLM Inference Engine</title>
+  <meta name="description" content="TokenForge is a C++20 CPU inference engine for Llama 3.2, written with no ML libraries. 74.6 tok/s on an Apple M4 CPU, on par with llama.cpp's CPU backend.">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -118,9 +118,9 @@
       <div class="h-20 glass rounded-full px-4 sm:px-6 flex items-center justify-between">
         <!-- Left -->
         <div class="flex items-center gap-4 sm:gap-6 min-w-0">
-          <a href="#" class="flex items-center gap-3 shrink-0" aria-label="LLM Engine home">
+          <a href="#" class="flex items-center gap-3 shrink-0" aria-label="TokenForge home">
             <span class="w-10 h-10 rounded-xl bg-violet-700 flex items-center justify-center text-white font-mono text-sm font-bold shadow-lg shadow-violet-900/40">&gt;_</span>
-            <span class="text-stone-800 font-semibold text-sm hidden sm:block">LLM Engine</span>
+            <span class="text-stone-800 font-semibold text-sm hidden sm:block">TokenForge</span>
           </a>
           <span class="w-px h-8 bg-stone-300/40 shrink-0" aria-hidden="true"></span>
           <div class="flex items-center gap-1">
@@ -165,7 +165,7 @@
                   <i class="ph ph-check-circle text-lg text-violet-600 mt-0.5"></i>
                   <span>
                     <span class="block text-sm font-semibold">Running Tests</span>
-                    <span class="block text-xs text-stone-500 mt-0.5">21 GoogleTest cases</span>
+                    <span class="block text-xs text-stone-500 mt-0.5">33 GoogleTest tests</span>
                   </span>
                 </a>
               </li>
@@ -249,8 +249,8 @@
               <p class="text-stone-400 text-sm leading-relaxed">No GPU, no cloud API, no telemetry. Your weights stay memory-mapped on disk until inference touches them.</p>
             </div>
             <div class="mt-6 pt-6 border-t border-white/10">
-              <p class="text-4xl font-bold text-violet-300">2.4</p>
-              <p class="text-sm text-stone-400 mt-1">tok/s on Apple M-series · Llama 3.2 1B Q4_K_M</p>
+              <p class="text-4xl font-bold text-violet-300">74.6</p>
+              <p class="text-sm text-stone-400 mt-1">tok/s on an Apple M4 CPU · Llama 3.2 1B Q4_K_M</p>
             </div>
           </div>
         </div>
@@ -260,7 +260,7 @@
 
   <!-- Mobile nav bar -->
   <header class="lg:hidden fixed top-6 left-6 right-6 z-[100] h-16 glass rounded-full px-4 flex items-center justify-between shadow-xl">
-    <a href="#" class="flex items-center gap-2 shrink-0" aria-label="LLM Engine home">
+    <a href="#" class="flex items-center gap-2 shrink-0" aria-label="TokenForge home">
       <span class="w-9 h-9 rounded-lg bg-violet-700 flex items-center justify-center text-white font-mono text-xs font-bold">&gt;_</span>
     </a>
     <div class="flex items-center gap-1">
@@ -289,7 +289,7 @@
       <div class="flex items-center justify-between p-6 border-b border-white/40">
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-violet-700 flex items-center justify-center text-white font-mono text-sm font-bold">&gt;_</span>
-          <span class="font-semibold text-stone-900">LLM Engine</span>
+          <span class="font-semibold text-stone-900">TokenForge</span>
         </div>
         <button type="button" id="mobile-menu-close" class="w-10 h-10 rounded-full glass-card hover:bg-white/60 flex items-center justify-center text-stone-600 transition" aria-label="Close menu">
           <i class="ph ph-x text-xl"></i>
@@ -356,24 +356,24 @@
       </h1>
 
       <p class="text-lg md:text-xl text-stone-500 max-w-2xl mx-auto leading-relaxed mb-10" data-aos="fade-up" data-aos-delay="200">
-        A C++20 inference engine that runs Llama 3.2 and Mistral on your CPU.
-        Memory-mapped model loading, KV caching, and a native desktop chat window —
-        built from scratch without llama.cpp.
+        A C++20 inference engine that runs Llama 3.2 on your CPU at 74.6 tok/s on an Apple M4,
+        on par with llama.cpp's CPU backend. Quantized NEON/AVX2 kernels, memory-mapped loading,
+        KV caching, and a native desktop chat window, with no ML libraries.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
         <div class="flex flex-col items-center">
-          <a href="https://github.com/fatinm1/LLM-Engine/releases/download/v1.0.0/LLM-Engine.dmg"
+          <a href="https://github.com/fatinm1/LLM-Engine#build-instructions" target="_blank" rel="noopener noreferrer"
              class="bg-stone-900 text-white px-8 py-4 rounded-full text-base
                     font-medium hover:bg-stone-800 transition shadow-lg
                     hover:shadow-xl hover:-translate-y-1 transform duration-300
                     flex items-center gap-2 group">
-            <i class="ph-bold ph-apple-logo"></i>
-            Download for Mac
+            <i class="ph-bold ph-terminal-window"></i>
+            Build from source
             <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
           </a>
           <p class="text-xs text-stone-400 mt-2">
-            767 MB · macOS 12+ · Apple Silicon · Llama 3.2 included
+            CMake · C++20 · macOS / Linux / Windows · MIT
           </p>
         </div>
         <a href="#architecture" class="inline-flex items-center gap-2 px-8 py-4 rounded-full glass-card hover:bg-white/60 text-stone-900 text-sm font-semibold transition">
@@ -394,7 +394,7 @@
             </div>
             <div class="hidden sm:flex flex-1 justify-center">
               <div class="px-4 py-1.5 rounded-lg glass-card text-xs text-stone-500 font-medium max-w-md w-full text-center truncate">
-                LLM Engine — Local Inference
+                TokenForge — Local Inference
               </div>
             </div>
             <div class="w-16 sm:w-0"></div>
@@ -404,7 +404,7 @@
           <div class="grid grid-cols-12 min-h-[320px] md:min-h-[420px]">
             <!-- Sidebar -->
             <aside class="hidden md:flex col-span-2 flex-col glass-sidebar border-r border-white/40 p-4">
-              <p class="text-xs font-bold text-stone-900 mb-4 px-2">LLM Engine</p>
+              <p class="text-xs font-bold text-stone-900 mb-4 px-2">TokenForge</p>
               <nav class="space-y-1 flex-1">
                 <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-100 text-violet-700 text-sm font-medium">
                   <i class="ph ph-chat-circle text-base"></i>
@@ -424,7 +424,7 @@
                 <p class="text-[10px] text-stone-500 mt-0.5">808 MB · 16 layers</p>
                 <span class="inline-flex items-center gap-1.5 mt-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  2.4 tok/s
+                  74.6 tok/s
                 </span>
               </div>
             </aside>
@@ -482,24 +482,24 @@
       <!-- Stats bar -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-x border-b border-white/40 rounded-b-2xl md:rounded-b-[2rem] glass overflow-hidden">
         <div class="px-4 md:px-6 py-5 text-center border-r border-white/40 border-b sm:border-b-0">
-          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">2.4 tok/s</p>
-          <p class="text-xs text-stone-500 mt-1">on Apple Silicon</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">74.6 tok/s</p>
+          <p class="text-xs text-stone-500 mt-1">Apple M4 CPU, 4 threads</p>
         </div>
         <div class="px-4 md:px-6 py-5 text-center border-r border-white/40 border-b sm:border-b-0">
-          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">808 MB</p>
-          <p class="text-xs text-stone-500 mt-1">zero RAM copy via mmap</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">5.9&times;</p>
+          <p class="text-xs text-stone-500 mt-1">faster than the FP32 version</p>
         </div>
         <div class="px-4 md:px-6 py-5 text-center border-r border-white/40 border-b sm:border-b-0 lg:border-b-0">
-          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">147</p>
-          <p class="text-xs text-stone-500 mt-1">tensors parsed per model</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">1,078 MB</p>
+          <p class="text-xs text-stone-500 mt-1">peak memory (5.3&times; less)</p>
         </div>
         <div class="px-4 md:px-6 py-5 text-center border-r border-white/40">
-          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">6</p>
-          <p class="text-xs text-stone-500 mt-1">formats Q3_K_M through F32</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">63/64</p>
+          <p class="text-xs text-stone-500 mt-1">tokens match FP32 reference</p>
         </div>
         <div class="px-4 md:px-6 py-5 text-center col-span-2 sm:col-span-1">
-          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">21</p>
-          <p class="text-xs text-stone-500 mt-1">tests GoogleTest passing</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900">33</p>
+          <p class="text-xs text-stone-500 mt-1">GoogleTest tests in CI</p>
         </div>
       </div>
 
@@ -510,7 +510,7 @@
         </div>
         <div class="min-w-0">
           <p class="text-sm font-semibold text-stone-900">Model loaded</p>
-          <p class="text-xs text-stone-500 mt-0.5 truncate">Llama-3.2-1B · 808 MB · 0 bytes copied</p>
+          <p class="text-xs text-stone-500 mt-0.5 truncate">Llama-3.2-1B · 808 MB · loaded in 0.09 s</p>
         </div>
         <button type="button" class="w-9 h-9 rounded-full bg-white/50 hover:bg-white/70 flex items-center justify-center text-stone-600 shrink-0 transition" aria-label="Details">
           <i class="ph ph-arrow-right"></i>
@@ -557,7 +557,7 @@ tensor.<span class="text-violet-400">data</span> = base
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-semibold text-stone-900">Tensor loaded</p>
-                <p class="text-xs text-stone-500 mt-0.5 truncate">token_embd.weight · 808 MB · zero copy</p>
+                <p class="text-xs text-stone-500 mt-0.5 truncate">Llama-3.2-1B-Q4_K_M · 808 MB file · zero copy</p>
               </div>
               <button type="button" class="w-9 h-9 rounded-full bg-white/50 hover:bg-white/70 flex items-center justify-center text-stone-600 shrink-0 transition" aria-label="Tensor details">
                 <i class="ph ph-arrow-right"></i>
@@ -704,11 +704,11 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
           <div class="glass-featured-dark rounded-3xl p-6 col-span-1 sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 rounded-full border-4 border-violet-500 flex items-center justify-center shrink-0">
-                <span class="text-white font-bold text-lg">21</span>
+                <span class="text-white font-bold text-lg">33</span>
               </div>
               <div>
-                <p class="font-bold text-white">unit tests passing</p>
-                <p class="text-xs text-stone-400 mt-0.5">simd_math · kv_cache · sampler · tokenizer</p>
+                <p class="font-bold text-white">GoogleTest tests in CI</p>
+                <p class="text-xs text-stone-400 mt-0.5">quant kernels · simd_math · kv_cache · sampler · worker pool · tokenizer</p>
               </div>
             </div>
             <a href="https://github.com/fatinm1/LLM-Engine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-stone-900 px-4 py-2 rounded-full text-xs font-bold hover:bg-violet-100 transition shrink-0">
@@ -729,76 +729,65 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
     <div class="max-w-5xl mx-auto text-center mb-16 relative z-10">
       <span class="text-xs font-bold tracking-widest text-violet-700 uppercase mb-2 block" data-aos="fade-up">QUANTIZATION</span>
       <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-6 leading-tight" data-aos="fade-up" data-aos-delay="100">
-        Mixed precision,<br>handled automatically.
+        Integer math on<br>packed weights.
       </h2>
       <div class="h-px w-full bg-stone-200/60 mt-8" aria-hidden="true"></div>
     </div>
 
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-      <!-- Q3_K_M -->
       <div class="group bg-white/30 p-1 rounded-3xl border border-white/50 hover:border-violet-300/50 hover:shadow-xl hover:-translate-y-2 transition duration-500 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="0">
         <div class="glass-card rounded-[20px] p-8 h-full flex flex-col">
           <div class="w-12 h-12 bg-white/60 rounded-xl shadow-sm flex items-center justify-center text-violet-700 mb-6 text-2xl group-hover:scale-110 transition">
-            <i class="ph-fill ph-file-zip"></i>
-          </div>
-          <h3 class="font-bold text-xl text-stone-900 mb-2">Q3_K_M</h3>
-          <p class="text-sm text-stone-500 mb-8 leading-relaxed">
-            3-bit weights with K-means quantization. Used for attention weights (wq, wk, wv, wo) in Llama 3.2. 110 bytes per 256-element block.
-          </p>
-          <div class="bg-white/60 rounded-xl border border-white/50 p-3 mt-auto font-mono text-[10px]">
-            <p class="text-[10px] text-stone-400 mb-2">Block layout (110 bytes)</p>
-            <div class="flex items-center gap-0 w-full overflow-hidden rounded-sm">
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[32] bg-violet-100 text-violet-800 shrink-0">hmask·32</span>
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[64] bg-blue-100 text-blue-800 shrink-0">qs·64</span>
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[12] bg-stone-100 text-stone-600 shrink-0">scales·12</span>
-              <span class="px-2 py-1 text-[10px] font-mono flex-[2] bg-amber-100 text-amber-700 shrink-0">d·2</span>
-            </div>
-            <p class="text-[10px] text-stone-400 text-center mt-1">← 110 bytes total →</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Q4_K_S -->
-      <div class="group bg-white/30 p-1 rounded-3xl border border-white/50 hover:border-violet-300/50 hover:shadow-xl hover:-translate-y-2 transition duration-500 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
-        <div class="glass-card rounded-[20px] p-8 h-full flex flex-col">
-          <div class="w-12 h-12 bg-white/60 rounded-xl shadow-sm flex items-center justify-center text-blue-600 mb-6 text-2xl group-hover:scale-110 transition">
             <i class="ph-fill ph-stack"></i>
           </div>
-          <h3 class="font-bold text-xl text-stone-900 mb-2">Q4_K_S</h3>
+          <h3 class="font-bold text-xl text-stone-900 mb-2">Q4_K</h3>
           <p class="text-sm text-stone-500 mb-8 leading-relaxed">
-            4-bit symmetric quantization. Used for FFN weights (ffn_gate, ffn_up, ffn_down) in Llama 3.2. 144 bytes per 256-element block.
+            Most weight matrices in a Q4_K_M file. 4-bit values with per-sub-block scales and minimums, 144 bytes per 256 weights. Dot products run on the packed bits with NEON <code>sdot</code> or AVX2.
           </p>
           <div class="bg-white/60 rounded-xl border border-white/50 p-3 mt-auto font-mono text-[10px]">
             <p class="text-[10px] text-stone-400 mb-2">Block layout (144 bytes)</p>
             <div class="flex items-center gap-0 w-full overflow-hidden rounded-sm">
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[12] bg-stone-100 text-stone-600 shrink-0">scales·12</span>
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[2] bg-amber-100 text-amber-700 shrink-0">d·2</span>
-              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[2] bg-amber-100 text-amber-800 shrink-0">dmin·2</span>
-              <span class="px-2 py-1 text-[10px] font-mono flex-[128] bg-blue-100 text-blue-800 shrink-0">qs·128</span>
+              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[2] bg-amber-100 text-amber-700 shrink-0">d·2</span><span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[2] bg-amber-100 text-amber-800 shrink-0">dmin·2</span><span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[12] bg-stone-100 text-stone-600 shrink-0">scales·12</span><span class="px-2 py-1 text-[10px] font-mono flex-[128] bg-blue-100 text-blue-800 shrink-0">qs·128</span>
             </div>
-            <p class="text-[10px] text-stone-400 text-center mt-1">← 144 bytes total →</p>
+            <p class="text-[10px] text-stone-400 text-center mt-1">&larr; 144 bytes / 256 weights &rarr;</p>
           </div>
         </div>
       </div>
-
-      <!-- F32 + Q8_0 -->
+      <div class="group bg-white/30 p-1 rounded-3xl border border-white/50 hover:border-violet-300/50 hover:shadow-xl hover:-translate-y-2 transition duration-500 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card rounded-[20px] p-8 h-full flex flex-col">
+          <div class="w-12 h-12 bg-white/60 rounded-xl shadow-sm flex items-center justify-center text-blue-600 mb-6 text-2xl group-hover:scale-110 transition">
+            <i class="ph-fill ph-file-zip"></i>
+          </div>
+          <h3 class="font-bold text-xl text-stone-900 mb-2">Q6_K</h3>
+          <p class="text-sm text-stone-500 mb-8 leading-relaxed">
+            The 6-bit format a Q4_K_M file uses for its more sensitive tensors. 210 bytes per 256 weights, decoded bit-for-bit like llama.cpp's reference so files produce the same weights.
+          </p>
+          <div class="bg-white/60 rounded-xl border border-white/50 p-3 mt-auto font-mono text-[10px]">
+            <p class="text-[10px] text-stone-400 mb-2">Block layout (210 bytes)</p>
+            <div class="flex items-center gap-0 w-full overflow-hidden rounded-sm">
+              <span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[128] bg-blue-100 text-blue-800 shrink-0">ql·128</span><span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[64] bg-violet-100 text-violet-800 shrink-0">qh·64</span><span class="px-2 py-1 text-[10px] font-mono border-r border-white flex-[16] bg-stone-100 text-stone-600 shrink-0">scales·16</span><span class="px-2 py-1 text-[10px] font-mono flex-[2] bg-amber-100 text-amber-700 shrink-0">d·2</span>
+            </div>
+            <p class="text-[10px] text-stone-400 text-center mt-1">&larr; 210 bytes / 256 weights &rarr;</p>
+          </div>
+        </div>
+      </div>
       <div class="group bg-white/30 p-1 rounded-3xl border border-white/50 hover:border-violet-300/50 hover:shadow-xl hover:-translate-y-2 transition duration-500 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
         <div class="glass-card rounded-[20px] p-8 h-full flex flex-col">
           <div class="w-12 h-12 bg-white/60 rounded-xl shadow-sm flex items-center justify-center text-emerald-600 mb-6 text-2xl group-hover:scale-110 transition">
             <i class="ph-fill ph-shield-check"></i>
           </div>
-          <h3 class="font-bold text-xl text-stone-900 mb-2">Full precision norms</h3>
+          <h3 class="font-bold text-xl text-stone-900 mb-2">8-bit activations</h3>
           <p class="text-sm text-stone-500 mb-8 leading-relaxed">
-            RMSNorm weights and embedding lookups stay in F32 for numerical stability. Q8_0 provides an 8-bit fallback at 34 bytes per 32-element block.
+            Before each matrix-vector product the input is quantized once to 8-bit blocks, so every row is an integer dot product. Norms stay F32. Q8_0, F16 and F32 weights also load; Q3_K and Q5_K do not yet.
           </p>
           <div class="bg-white/60 rounded-xl border border-white/50 p-3 mt-auto space-y-2">
             <div class="flex items-center justify-between text-[11px] gap-2">
-              <span class="text-stone-600 font-mono truncate">output_norm.weight</span>
-              <span class="px-2 py-0.5 rounded font-mono font-bold bg-emerald-100 text-emerald-800 shrink-0">F32</span>
+              <span class="text-stone-600 font-mono truncate">bytes / token</span>
+              <span class="px-2 py-0.5 rounded font-mono font-bold bg-emerald-100 text-emerald-800 shrink-0">4.9 GB &rarr; 763 MB</span>
             </div>
             <div class="flex items-center justify-between text-[11px] gap-2">
-              <span class="text-stone-600 font-mono truncate">token_embd.weight</span>
-              <span class="px-2 py-0.5 rounded font-mono font-bold bg-blue-100 text-blue-800 shrink-0">Q4_K_S</span>
+              <span class="text-stone-600 font-mono truncate">activations</span>
+              <span class="px-2 py-0.5 rounded font-mono font-bold bg-blue-100 text-blue-800 shrink-0">Q8_K / Q8_0</span>
             </div>
             <div class="flex items-center justify-between text-[11px] gap-2">
               <span class="text-stone-600 font-mono truncate">attn_norm.weight</span>
@@ -820,130 +809,112 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
       <div class="text-center mb-16" data-aos="fade-up">
         <span class="text-xs font-bold tracking-widest text-violet-700 uppercase mb-2 block">SUPPORTED MODELS</span>
         <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-6 leading-tight">
-          Works with the models<br>you already use.
+          Built for Llama 3.2,<br>measured honestly.
         </h2>
         <p class="text-stone-500 text-lg max-w-xl mx-auto leading-relaxed">
-          Download any compatible GGUF from Hugging Face and drop it in the models/ folder.
+          Load a Llama 3.2 GGUF with Q4_K, Q6_K, Q8_0, F16 or F32 weights. Numbers below are from a MacBook Air M4, compared with llama.cpp on the same file.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
-        <!-- Llama 3.2 1B -->
-        <div class="glass-card rounded-3xl p-8 border border-white/50 relative group hover:border-violet-200/50 transition duration-300 flex flex-col" data-aos="fade-up" data-aos-delay="0">
+        <!-- Llama 3.2 1B (featured) -->
+        <div class="glass-featured-dark rounded-3xl p-8 relative transform md:-translate-y-4 flex flex-col" data-aos="fade-up" data-aos-delay="0">
+          <span class="absolute top-0 right-0 bg-violet-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl rounded-tr-2xl uppercase tracking-wider">Benchmarked</span>
           <div>
-            <h3 class="font-bold text-xl text-stone-900">Llama 3.2 1B</h3>
-            <p class="text-sm text-stone-500 mt-1">Instruct · Q4_K_M</p>
-          </div>
-          <div class="mb-6 mt-4 space-y-2 text-sm">
-            <div class="flex justify-between gap-4">
-              <span class="text-stone-400">Size</span>
-              <span class="text-stone-700 font-medium">808 MB</span>
-            </div>
-            <div class="flex justify-between gap-4 items-center">
-              <span class="text-stone-400">Speed</span>
-              <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono text-xs font-bold">~2.4 tok/s</span>
-            </div>
-            <div class="flex justify-between gap-4">
-              <span class="text-stone-400">RAM</span>
-              <span class="text-stone-700 font-medium">~1.2 GB</span>
-            </div>
-          </div>
-          <a href="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl glass-card font-bold text-stone-600 text-center hover:bg-violet-50/50 transition mb-8 block">
-            Download →
-          </a>
-          <ul class="space-y-4 mt-auto">
-            <li class="flex items-center gap-2 text-sm text-stone-600">
-              <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Tested and validated
-            </li>
-            <li class="flex items-center gap-2 text-sm text-stone-600">
-              <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Fastest inference
-            </li>
-            <li class="flex items-center gap-2 text-sm text-stone-600">
-              <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Best for development
-            </li>
-          </ul>
-        </div>
-
-        <!-- Llama 3.2 3B (featured) -->
-        <div class="glass-featured-dark rounded-3xl p-8 relative transform md:-translate-y-4 flex flex-col" data-aos="fade-up" data-aos-delay="100">
-          <span class="absolute top-0 right-0 bg-violet-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl rounded-tr-2xl uppercase tracking-wider">Recommended</span>
-          <div>
-            <h3 class="font-bold text-xl text-white">Llama 3.2 3B</h3>
+            <h3 class="font-bold text-xl text-white">Llama 3.2 1B</h3>
             <p class="text-sm text-stone-400 mt-1">Instruct · Q4_K_M</p>
           </div>
           <div class="mb-6 mt-4 space-y-2 text-sm">
-            <div class="flex justify-between gap-4">
-              <span class="text-stone-400">Size</span>
-              <span class="text-white font-medium">~2 GB</span>
+            <div class="flex justify-between gap-4 items-center">
+              <span class="text-stone-400">File</span>
+              <span class="text-white font-medium">808 MB</span>
             </div>
             <div class="flex justify-between gap-4 items-center">
               <span class="text-stone-400">Speed</span>
-              <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono text-xs font-bold">~1 tok/s</span>
+              <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono text-xs font-bold">74.6 tok/s</span>
             </div>
-            <div class="flex justify-between gap-4">
-              <span class="text-stone-400">RAM</span>
-              <span class="text-white font-medium">~2.5 GB</span>
+            <div class="flex justify-between gap-4 items-center">
+              <span class="text-stone-400">Peak RAM</span>
+              <span class="text-white font-medium">1,078 MB</span>
+            </div>
+            <div class="flex justify-between gap-4 items-center">
+              <span class="text-stone-400">Load time</span>
+              <span class="text-white font-medium">0.09 s</span>
             </div>
           </div>
-          <a href="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-violet-600 text-white font-bold text-center hover:bg-violet-500 transition mb-8 shadow-lg block">
-            Download →
+          <a href="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-violet-600 text-white font-bold text-center hover:bg-violet-500 transition mb-8 shadow-lg block">
+            Download GGUF &rarr;
           </a>
           <ul class="space-y-4 mt-auto">
             <li class="flex items-center gap-2 text-sm text-stone-300">
               <i class="ph ph-check text-violet-400 shrink-0"></i>
-              Better response quality
+              llama.cpp CPU: 71.9 tok/s, same machine
             </li>
             <li class="flex items-center gap-2 text-sm text-stone-300">
               <i class="ph ph-check text-violet-400 shrink-0"></i>
-              Stronger reasoning
+              30.5 tok/s on a single thread
             </li>
             <li class="flex items-center gap-2 text-sm text-stone-300">
               <i class="ph ph-check text-violet-400 shrink-0"></i>
-              Fits in 8 GB RAM
+              Apple M4, 4 threads, median of 3
             </li>
           </ul>
         </div>
 
-        <!-- Mistral 7B -->
-        <div class="glass-card rounded-3xl p-8 border border-white/50 relative group hover:border-violet-200/50 transition duration-300 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+        <!-- Llama 3.2 3B -->
+        <div class="glass-card rounded-3xl p-8 border border-white/50 relative group hover:border-violet-200/50 transition duration-300 flex flex-col" data-aos="fade-up" data-aos-delay="100">
           <div>
-            <h3 class="font-bold text-xl text-stone-900">Mistral 7B</h3>
-            <p class="text-sm text-stone-500 mt-1">Instruct v0.3 · Q4_K_M</p>
+            <h3 class="font-bold text-xl text-stone-900">Llama 3.2 3B</h3>
+            <p class="text-sm text-stone-500 mt-1">Instruct · Q4_K_M</p>
           </div>
           <div class="mb-6 mt-4 space-y-2 text-sm">
-            <div class="flex justify-between gap-4">
-              <span class="text-stone-400">Size</span>
-              <span class="text-stone-700 font-medium">~4.1 GB</span>
+            <div class="flex justify-between gap-4 items-center">
+              <span class="text-stone-400">File</span>
+              <span class="text-stone-700 font-medium">~2 GB</span>
             </div>
             <div class="flex justify-between gap-4 items-center">
               <span class="text-stone-400">Speed</span>
-              <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-mono text-xs font-bold">&lt;1 tok/s</span>
+              <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-mono text-xs font-bold">not yet benchmarked</span>
             </div>
-            <div class="flex justify-between gap-4">
+            <div class="flex justify-between gap-4 items-center">
               <span class="text-stone-400">RAM</span>
-              <span class="text-stone-700 font-medium">~5 GB</span>
+              <span class="text-stone-700 font-medium">file + KV cache</span>
             </div>
           </div>
-          <a href="https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.3-GGUF" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl glass-card font-bold text-stone-600 text-center hover:bg-violet-50/50 transition mb-8 block">
-            Download →
+          <a href="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl glass-card font-bold text-stone-600 text-center hover:bg-violet-50/50 transition mb-8 block">
+            Download GGUF &rarr;
           </a>
           <ul class="space-y-4 mt-auto">
             <li class="flex items-center gap-2 text-sm text-stone-600">
               <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Highest quality output
+              Same Llama 3.2 architecture
             </li>
             <li class="flex items-center gap-2 text-sm text-stone-600">
               <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Best for complex tasks
+              Same Q4_K / Q6_K kernels
             </li>
             <li class="flex items-center gap-2 text-sm text-stone-600">
               <i class="ph ph-check text-violet-700 shrink-0"></i>
-              Requires 16 GB RAM
+              Memory ≈ file size + KV cache
             </li>
           </ul>
+        </div>
+
+        <!-- Known limitations -->
+        <div class="glass-card rounded-3xl p-8 border border-white/50 relative group hover:border-violet-200/50 transition duration-300 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <h3 class="font-bold text-xl text-stone-900">Known limitations</h3>
+            <p class="text-sm text-stone-500 mt-1">What it does not do yet</p>
+          </div>
+          <ul class="space-y-4 mt-6">
+            <li class="flex items-start gap-2 text-sm text-stone-600"><i class="ph ph-warning text-amber-600 shrink-0 mt-0.5"></i>Prompt processing is about half llama.cpp's CPU speed (76 vs 164 tok/s); prompts run one token at a time.</li>
+            <li class="flex items-start gap-2 text-sm text-stone-600"><i class="ph ph-warning text-amber-600 shrink-0 mt-0.5"></i>Tokenizer matches llama.cpp on 3 of 8 test strings; the Llama 3 pre-tokenizer regex is not implemented.</li>
+            <li class="flex items-start gap-2 text-sm text-stone-600"><i class="ph ph-warning text-amber-600 shrink-0 mt-0.5"></i>CPU only. llama.cpp on the M4 GPU (Metal) reaches 111 tok/s.</li>
+            <li class="flex items-start gap-2 text-sm text-stone-600"><i class="ph ph-warning text-amber-600 shrink-0 mt-0.5"></i>Llama 3.2 only; Q3_K and Q5_K files do not load.</li>
+          </ul>
+          <a href="https://github.com/fatinm1/LLM-Engine#known-limitations" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl glass-card font-bold text-stone-600 text-center hover:bg-violet-50/50 transition mt-8 block">
+            Full list in the README &rarr;
+          </a>
         </div>
       </div>
     </div>
@@ -964,13 +935,13 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
           Your data never leaves your computer. No telemetry, no accounts, no subscriptions. Clone the repo, download a model, and start chatting.
         </p>
         <div class="flex flex-col items-center gap-4">
-          <a href="https://github.com/fatinm1/LLM-Engine/releases/download/v1.0.0/LLM-Engine.dmg"
+          <a href="https://github.com/fatinm1/LLM-Engine#build-instructions" target="_blank" rel="noopener noreferrer"
              class="bg-violet-600 text-white px-8 py-4 rounded-full
                     flex items-center justify-center gap-3
                     hover:bg-violet-500 transition shadow-lg
                     hover:scale-105 font-bold text-lg">
-            <i class="ph-bold ph-apple-logo"></i>
-            Download for Mac — Free
+            <i class="ph-bold ph-terminal-window"></i>
+            Build from source — Free
           </a>
           <div class="flex flex-col sm:flex-row justify-center gap-4">
             <a href="https://github.com/fatinm1/LLM-Engine" target="_blank" rel="noopener noreferrer" class="bg-white text-stone-900 px-8 py-4 rounded-full flex items-center justify-center gap-3 hover:bg-violet-100 transition shadow-lg hover:scale-105 font-bold">
@@ -992,7 +963,7 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
       <div class="col-span-2 md:col-span-1">
         <div class="flex items-center gap-3 mb-4">
           <span class="w-10 h-10 rounded-xl bg-violet-700 flex items-center justify-center text-white font-mono text-sm font-bold shrink-0">&gt;_</span>
-          <span class="font-bold text-lg tracking-tight text-stone-900">LLM Engine</span>
+          <span class="font-bold text-lg tracking-tight text-stone-900">TokenForge</span>
         </div>
         <p class="text-stone-400 mb-6 text-sm leading-relaxed">Local inference, no cloud required.</p>
       </div>
@@ -1038,7 +1009,7 @@ out  = w_down @ (<span class="text-blue-400">silu</span>(gate) * up)
     </div>
 
     <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/30 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p>© 2025 Fatin Mojumder · LLM Engine · MIT License</p>
+      <p>© 2026 Fatin Mojumder · TokenForge · MIT License</p>
       <div class="flex items-center gap-2">
         <div class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></div>
         <span class="text-xs">Built on Apple Silicon</span>

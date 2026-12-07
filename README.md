@@ -1,6 +1,8 @@
-# LLM Engine
+# TokenForge
 
-A CPU inference engine for Llama 3.2, written in C++20 with no ML or inference libraries. It reads GGUF files, runs the transformer directly on the quantized weights, and on an Apple M4 generates text at the same speed as llama.cpp's CPU backend.
+TokenForge is a CPU inference engine for Llama 3.2, written in C++20 with no ML or inference libraries. It reads GGUF files, runs the transformer directly on the quantized weights, and on an Apple M4 generates text at the same speed as llama.cpp's CPU backend.
+
+Project site: https://fatinm1.github.io/LLM-Engine/
 
 [![CI](https://github.com/fatinm1/LLM-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/fatinm1/LLM-Engine/actions/workflows/ci.yml)
 
@@ -14,23 +16,23 @@ Llama 3.2 1B Instruct Q4_K_M on a MacBook Air M4 (10 cores, 24 GB), native macOS
 
 | engine | generation tok/s | prompt tok/s | peak memory | load time |
 |---|---|---|---|---|
-| LLM Engine before (FP32 weights, Oct 2026) | 12.6 | 8.7 | 5,756 MB | 4.4 s |
-| **LLM Engine, 1 thread** | **30.5** | 31.0 | 1,079 MB | 0.09 s |
-| **LLM Engine, 4 threads** | **74.6** | 76.4 | 1,078 MB | 0.09 s |
-| LLM Engine, 10 threads | 72.1 | 75.2 | 1,083 MB | 0.10 s |
+| TokenForge before (FP32 weights, Oct 2026) | 12.6 | 8.7 | 5,756 MB | 4.4 s |
+| **TokenForge, 1 thread** | **30.5** | 31.0 | 1,079 MB | 0.09 s |
+| **TokenForge, 4 threads** | **74.6** | 76.4 | 1,078 MB | 0.09 s |
+| TokenForge, 10 threads | 72.1 | 75.2 | 1,083 MB | 0.10 s |
 | llama.cpp CPU, 1 thread | 27.0 | 50.0 | | |
 | llama.cpp CPU, 4 threads | 71.9 | 163.6 | | |
 | llama.cpp Metal GPU | 111.0 | 863.7 | | |
 
 - Generation is **5.9× faster** than before and on par with llama.cpp's CPU backend at the same thread count (74.6 vs 71.9 tok/s at 4 threads, 30.5 vs 27.0 at 1 thread). At 4 threads it moves about 55 GB/s of weights, close to the M4's memory bandwidth, so more threads don't help.
 - Memory dropped **5.3×**, to roughly the file size plus the KV cache, because weights are used straight from the memory-mapped file.
-- Prompt processing is still about 2× behind llama.cpp's CPU backend: LLM Engine runs the prompt one token at a time, while llama.cpp batches it into matrix-matrix products. That is the next optimization.
+- Prompt processing is still about 2× behind llama.cpp's CPU backend: TokenForge runs the prompt one token at a time, while llama.cpp batches it into matrix-matrix products. That is the next optimization.
 
 **Correctness** (`bench/verify.sh`, same machine): against the FP32 reference path on the real model, the quantized kernels choose the same next token on 63 of 64 greedy steps (minimum logit cosine similarity 0.997). The single difference is at a step where two candidates were nearly tied, which 8-bit activation rounding can flip. Raw output: [`bench/results/verify-20261115-012039`](bench/results/verify-20261115-012039).
 
 ## Reproducing performance and correctness
 
-- `bench/compare.sh <model.gguf>` — LLM Engine (all cores, 4 threads, 1 thread) vs llama.cpp's `llama-bench` on the same file
+- `bench/compare.sh <model.gguf>` — TokenForge (all cores, 4 threads, 1 thread) vs llama.cpp's `llama-bench` on the same file
 - `bench/verify.sh <model.gguf>` — quantized kernels vs the FP32 reference on the real model, and token ids vs llama.cpp's tokenizer
 - `build/kernel_bench` — time and bandwidth of one matrix-vector product per weight type
 - `build/llm_bench <model.gguf> --reference` — the old FP32 path, for before/after comparisons
@@ -56,7 +58,7 @@ https://github.com/user-attachments/assets/ec7305f8-c943-4d77-a3be-2e6035fe17e0
 
 60 seconds, narrated: live generation in real time on a MacBook Air CPU, what is hand-written, and how it compares with llama.cpp on the same machine.
 
-![LLM Engine desktop chat window](docs/screenshots/desktop-chat.png)
+![TokenForge desktop chat window](docs/screenshots/desktop-chat.png)
 
 ---
 
@@ -80,7 +82,7 @@ https://github.com/user-attachments/assets/ec7305f8-c943-4d77-a3be-2e6035fe17e0
 
 ## Architecture
 
-LLM Engine implements the whole inference path itself: GGUF parsing, tokenization, a transformer forward pass, sampling, and a Dear ImGui front end. The file format and quantization layouts are llama.cpp's (see [What is original and what is not](#what-is-original-and-what-is-not)); no llama.cpp code or other inference library is linked.
+TokenForge implements the whole inference path itself: GGUF parsing, tokenization, a transformer forward pass, sampling, and a Dear ImGui front end. The file format and quantization layouts are llama.cpp's (see [What is original and what is not](#what-is-original-and-what-is-not)); no llama.cpp code or other inference library is linked.
 
 ### How it fits together
 
